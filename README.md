@@ -86,66 +86,37 @@ geminix/
 
 ## 🚀 Local Quickstart Guide
 
-### Prerequisites
-* **Node.js** v18+ and **npm**
-* **Python** v3.13+
-* **Google Gemini API Key** (from Google AI Studio)
+### Local setup on Windows
 
----
+Use Python 3.13 and Node.js 22 with npm. Keep the root Python modules alongside `backend` because the API imports the image pipeline from the repository root.
 
-### 1. Clone & Set Up Backend
-
-```bash
-# Clone repository
+```powershell
 git clone https://github.com/nikunj-joshi-eth/SocraticAI.git
-cd geminix
-
-# Create and activate Python virtual environment
-python3 -m venv venv
-source venv/bin/activate
-
-# Install backend dependencies
-pip install -r backend/requirements.txt
-```
-
-Create a `.env` file inside `backend/`:
-
-```env
-ENVIRONMENT=development
-PORT=8000
-APP_NAME=SocraticAI API
-GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-3.5-flash-lite
-ALLOWED_ORIGINS=*
-```
-
-Start the FastAPI server:
-
-```bash
+cd SocraticAI
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 cd backend
-uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 ```
-The API will be live at `http://127.0.0.1:8000`.
 
----
+In another PowerShell window from the repository root:
 
-### 2. Set Up Frontend
-
-Open a new terminal tab:
-
-```bash
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
 cd frontend
-
-# Install Node dependencies
-npm install
-
-# Start Vite development server
+npm ci
+npm run build
 npm run dev
 ```
 
-The application will be live at `http://localhost:3000`.
+Open http://localhost:3000. The frontend defaults to the local API. Use `VITE_API_URL` only for a public API address. Vite exposes these values to browsers.
 
----
+### Configuration and limitations
+
+The health route checks startup without sending a prompt. For live analysis, set `GEMINI_API_KEY` in the backend process environment before starting Uvicorn. The root engine reads environment variables directly. Confirm provider access and model availability before sending requests. Keep optional `SUPABASE_URL` and `SUPABASE_KEY` in the backend environment for persistence. Never commit credentials or upload identifiable student work.
+
+A passing health check cannot verify provider responses, storage or the accuracy of generated hints. Live requests may incur charges. Review generated answers independently. The local API allows the localhost and 127.0.0.1 origins on port 3000.
 
 ## 📡 API Endpoint Reference
 
