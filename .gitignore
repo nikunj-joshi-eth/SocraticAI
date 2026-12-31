@@ -12,4 +12,10 @@ dist
 venv/
 *.venv
 __pycache__/
-
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+.pytest_cache/
+*.log
